@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: makeyaml
+  name: makeyaml
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: makeyaml
+  template:
+    metadata:
+      labels:
+        app: makeyaml
+    spec:
+      containers:
+      - image: httpd:alpine3.18
+        name: httpd
+  strategy:
+    type: Recreate
+
